@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>For Yeasmin — A Gentle Birthday Gift</title>
+<style>
+  :root{
+    --bg1:#0e1324; --bg2:#2a1842; --accent:#ff6b81; --soft:#ffdede; --ink:#f0f4ff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;background:linear-gradient(135deg,var(--bg1),var(--bg2));color:var(--ink);-webkit-font-smoothing:antialiased}
+  .wrap{max-width:980px;margin:18px auto;padding:14px}
+  header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+  .logo{width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,#2a1737,#5a2b86);display:grid;place-items:center;font-weight:800}
+  .tiny{font-size:13px;opacity:.9}
+  .ribbon{display:flex;align-items:center;justify-content:center;padding:10px;border-radius:10px;background:linear-gradient(90deg, rgba(255,209,102,0.16), rgba(255,209,102,0.06));font-weight:800;margin-bottom:12px}
+  .ribbon .heart{margin:0 8px;color:var(--accent)}
+  main{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}
+  @media(max-width:860px){ main{grid-template-columns:1fr} .controls{flex-direction:column} }
+  .card{background:linear-gradient(180deg,rgba(255,255,255,0.03), rgba(255,255,255,0.01));border-radius:12px;padding:12px;border:1px solid rgba(255,255,255,0.04)}
+  h1{margin:6px 0;font-size:20px}
+  textarea{width:100%;min-height:140px;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:var(--ink);resize:vertical}
+  input[type="text"]{width:100%;padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:var(--ink)}
+  .btn{padding:8px 10px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:var(--ink);cursor:pointer}
+  .btn.primary{background:linear-gradient(90deg,#ffd166,#ffe39a);color:#111;border:none;font-weight:700}
+  .btn.rose{background:linear-gradient(90deg,#ff9ab0,#ff6b81);color:#111;border:none;font-weight:700}
+  .memstrip{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .chip{padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.03);font-size:13px}
+  .photo{width:100%;aspect-ratio:1;border-radius:10px;overflow:hidden;background:#241331;display:grid;place-items:center;position:relative;cursor:pointer}
+  .photo img{width:100%;height:100%;object-fit:cover;display:block}
+  #gallery{position:relative;width:100%;height:360px;border-radius:10px;overflow:hidden;background:#110a14}
+  #gallery img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s ease}
+  #gallery img.show{opacity:1}
+  .controls{display:flex;gap:8px;align-items:center;margin-top:8px}
+  .shayari{margin-top:8px;padding:10px;border-radius:10px;background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));font-style:italic}
+  .center{display:grid;place-items:center}
+  #confetti{position:fixed;inset:0;pointer-events:none;z-index:2}
+  footer{margin-top:12px;text-align:center;font-size:13px;opacity:.9}
+  .swipe-hint{font-size:12px;opacity:.85;margin-top:6px}
+  .small-muted{font-size:12px;opacity:.85}
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+<div class="wrap">
+  <header>
+    <div style="display:flex;gap:10px;align-items:center">
+      <div class="logo">🎁</div>
+      <div>
+        <div style="font-weight:800">For Yeasmin — A Gentle Birthday Gift</div>
+        <div class="tiny">Respectful • Quiet • Personal</div>
+      </div>
+    </div>
+    <div class="tiny">Auto-name: <strong id="autoName">Bhagyesh</strong></div>
+  </header>
+
+  <div class="ribbon">Bhagyesh <span class="heart">❤️</span> Yeasmin</div>
+
+  <main>
+    <div>
+      <div class="card" id="exportArea">
+        <h1>Happy Birthday, Yeasmin ✨</h1>
+        <div style="margin-bottom:8px" class="small-muted">From: <input id="fromName" type="text" placeholder="Your name (optional)"></div>
+
+        <div style="margin-bottom:8px">
+          <div class="small-muted">Choose tone</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">
+            <button class="btn" data-tone="short">🎈 Short & sweet</button>
+            <button class="btn" data-tone="warm">🌼 Warm & respectful</button>
+            <button class="btn" data-tone="hope">🌙 Gentle & hopeful</button>
+          </div>
+        </div>
+
+        <textarea id="message"></textarea>
+
+        <div class="shayari" id="shayari">
+"मीलों की दूरी भी, दिल से तुम्हें पास रखी है,  
+वक़्त ने बदली बातें, पर यादें आज भी वही रखी हैं।  
+पाँच साल की हँसी, आँसू और कुछ शिकवे,  
+सबके बीच, मैंने मोहब्बत आज भी वही रखी है।" 💖
+        </div>
+
+        <div class="memstrip" aria-label="memories">
+          <span class="chip">🎂 first birthday we shared</span>
+          <span class="chip">🎶 our song</span>
+          <span class="chip">🌸 little moments</span>
+          <span class="chip">💬 long talks</span>
+          <span class="chip">💖 feelings that stayed</span>
+        </div>
+
+        <div class="controls" style="margin-top:12px">
+          <button id="copyText" class="btn">Copy text 📋</button>
+          <button id="downloadPNG" class="btn primary">Download as image 🖼️</button>
+          <button id="whatsApp" class="btn rose">📩 Send on WhatsApp</button>
+          <button id="getLink" class="btn">🔗 Get share link</button>
+        </div>
+
+        <div class="small-muted swipe-hint">Tip: Use Quiet mode if you want a calm, minimal look.</div>
+      </div>
+    </div>
+
+    <aside>
+      <div id="gallery" class="card center">
+        <!-- images will be inserted here by JS -->
+      </div>
+
+      <div style="display:flex;gap:8px;margin-top:10px">
+        <div class="photo" id="photoPanel">
+          <img id="photoThumb" alt="Optional" />
+          <input type="file" id="photoInput" accept="image/*" style="display:none">
+        </div>
+        <div style="flex:1">
+          <div style="margin-bottom:8px" class="small-muted">Quiet mode:</div>
+          <div style="display:flex;gap:8px">
+            <button id="quietOn" class="btn">On 🌙</button>
+            <button id="quietOff" class="btn">Off ✨</button>
+          </div>
+          <div style="margin-top:12px" class="small-muted">Share link (after hosting):</div>
+          <div id="linkBox" style="margin-top:6px;display:flex;gap:6px">
+            <input id="shareUrl" style="flex:1;padding:8px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--ink)" readonly />
+            <button id="copyLink" class="btn">Copy</button>
+          </div>
+        </div>
+      </div>
+
+    </aside>
+  </main>
+
+  <footer>Made with care — respect her space. 💙</footer>
+</div>
+
+<script>
+const IMAGE_FILENAMES = [
+  'photo1.jpg','photo2.jpg','photo3.jpg','photo4.jpg','photo5.jpg',
+  'photo6.jpg','photo7.jpg','photo8.jpg','photo9.jpg','photo10.jpg'
+];
+const AUTO_NAME = 'Bhagyesh';
+
+document.getElementById('autoName').textContent = AUTO_NAME;
+document.getElementById('fromName').value = AUTO_NAME;
+
+const presets = {
+  short: `Happy Birthday, Yeasmin 🎂\n\nWishing you peace, good health, and a gentle year ahead. No reply needed — just kind wishes.`,
+  warm: `Happy Birthday, Yeasmin ✨\n\nWe may not be talking right now, and I respect that. Still, I truly wish your day treats you kindly and your year brings you light. No pressure and no expectations — just warm wishes from my side.`,
+  hope: `Dear Yeasmin,\n\nHappy Birthday. Hum ab baat nahi kar rahe, aur main tumhari space ko respect karta hoon. Phir bhi dil se wish karta hoon ki aaj ka din tumhare liye halka, safe aur khushgawar rahe.\n\nSach bolun to kabhi-kabhi woh din yaad aate hain jab sirf ek video call na ho paane par hamari baat bigad gayi thi. Shikayat nahi — bas yeh ki woh simple hansi-wale pal miss ho jaate hain.\n\nPaanch saal ke safar mein chhoti-badi khushiyan aur kuch ladai bhi dekhi. Aaj bhi respect, care aur feelings apni jagah par shaant se maujood hain. Kisi jawab ki ummeed nahi, bas yeh dua hai ki tumhara saal gentle aur meherbaan guzre.\n\nTake care. ✨`
+};
+const msgEl = document.getElementById('message');
+msgEl.value = presets.hope;
+document.querySelectorAll('[data-tone]').forEach(btn=>{
+  btn.addEventListener('click', ()=>{ msgEl.value = presets[btn.dataset.tone]; if(!quiet) gentleConfetti(24); });
+});
+
+/* gallery setup */
+const gallery = document.getElementById('gallery');
+let slides = [];
+IMAGE_FILENAMES.forEach((name, i)=>{
+  const img = document.createElement('img');
+  img.src = name; // expects file in same folder
+  img.alt = 'photo'+(i+1);
+  if(i===0) img.classList.add('show');
+  gallery.appendChild(img);
+  slides.push(img);
+});
+let current = 0;
+function showSlide(n){
+  slides.forEach((s,idx)=> s.classList.toggle('show', idx===n));
+  current = n;
+}
+function nextSlide(){ showSlide((current+1)%slides.length); }
+function prevSlide(){ showSlide((current-1+slides.length)%slides.length); }
+let slideInterval = setInterval(nextSlide, 3000);
+gallery.addEventListener('mouseenter', ()=> clearInterval(slideInterval));
+gallery.addEventListener('mouseleave', ()=> slideInterval = setInterval(nextSlide, 3000));
+let startX=null;
+gallery.addEventListener('touchstart',(e)=> startX = e.touches[0].clientX);
+gallery.addEventListener('touchend',(e)=>{ if(startX===null) return; const endX = e.changedTouches[0].clientX; if(endX - startX > 40) prevSlide(); else if(startX - endX > 40) nextSlide(); startX=null; });
+
+/* photo panel */
+const photoPanel = document.getElementById('photoPanel');
+const photoThumb = document.getElementById('photoThumb');
+const photoInput = document.getElementById('photoInput');
+function placeholderSVG(){ return 'data:image/svg+xml;utf8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800"><rect width="100%" height="100%" rx="12" fill="#241331"/><text x="50%" y="50%" fill="#fff" font-size="26" text-anchor="middle" dominant-baseline="middle">Optional memory photo 📸</text></svg>`); }
+photoThumb.src = placeholderSVG();
+photoPanel.addEventListener('click', ()=> photoInput.click());
+photoInput.addEventListener('change',(e)=>{ const f=e.target.files[0]; if(!f) return; const r=new FileReader(); r.onload=()=> photoThumb.src=r.result; r.readAsDataURL(f); });
+
+/* copy text */
+document.getElementById('copyText').addEventListener('click', async ()=>{
+  const name = document.getElementById('fromName').value.trim();
+  const text = (name?`— ${name}\n\n`:'') + msgEl.value;
+  try{ await navigator.clipboard.writeText(text); toast('Copied to clipboard'); }catch(e){ alert('Copy failed'); }
+});
+
+/* download PNG */
+document.getElementById('downloadPNG').addEventListener('click', ()=>{
+  const node = document.getElementById('exportArea');
+  const w = node.offsetWidth, h = node.offsetHeight;
+  const clone = node.cloneNode(true);
+  const ta = clone.querySelector('textarea');
+  if(ta){ const p = document.createElement('div'); p.style.whiteSpace='pre-wrap'; p.style.marginTop='8px'; p.textContent = msgEl.value; ta.replaceWith(p); }
+  const fn = (document.getElementById('fromName').value.trim() || 'From_a_friend');
+  const xhtml = `<?xml version='1.0' encoding='utf-8'?><html xmlns='http://www.w3.org/1999/xhtml'>${clone.outerHTML}</html>`;
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${h}'><foreignObject width='100%' height='100%'>${xhtml}</foreignObject></svg>`;
+  const blob = new Blob([svg], {type:'image/svg+xml;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const img = new Image();
+  img.onload = ()=>{ const canvas = document.createElement('canvas'); canvas.width = w*2; canvas.height = h*2; const ctx = canvas.getContext('2d'); ctx.fillStyle = '#0f1222'; ctx.fillRect(0,0,canvas.width,canvas.height); ctx.drawImage(img,0,0,canvas.width,canvas.height); canvas.toBlob(b=>{ const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=`Birthday_wish_for_Yeasmin_${fn}.png`; a.click(); }, 'image/png'); URL.revokeObjectURL(url); };
+  img.onerror = ()=> alert('Image export blocked — try Chrome/Firefox.');
+  img.src = url;
+});
+
+/* WhatsApp share */
+document.getElementById('whatsApp').addEventListener('click', ()=>{
+  const name = document.getElementById('fromName').value.trim();
+  const textRaw = (name?`— ${name}\n\n`:'') + msgEl.value + `\n\nView this wish: ${location.href}`;
+  const encoded = encodeURIComponent(textRaw);
+  const url = `https://wa.me/?text=${encoded}`;
+  window.open(url, '_blank');
+});
+
+/* Get share link */
+document.getElementById('getLink').addEventListener('click', ()=>{
+  const box = document.getElementById('shareUrl');
+  if(location.protocol === 'file:'){
+    box.value = 'Local file. To share a live link, upload index.html + photos to GitHub Pages or Netlify.';
+    toast('Open page in browser and host it (GitHub Pages recommended).');
+  } else {
+    box.value = location.href;
+    toast('Link ready. Copy and share.');
+  }
+});
+document.getElementById('copyLink').addEventListener('click', async ()=>{ const v = document.getElementById('shareUrl').value; try{ await navigator.clipboard.writeText(v); toast('Link copied'); }catch(e){ alert('Copy failed'); } });
+
+/* Quiet mode + gentle confetti */
+const c = document.getElementById('confetti'); const ctx = c.getContext('2d');
+let W = c.width = innerWidth, H = c.height = innerHeight; window.addEventListener('resize', ()=>{ W = c.width = innerWidth; H = c.height = innerHeight; });
+let quiet = false; const parts = [];
+function gentleConfetti(n=40){ if(quiet) return; for(let i=0;i<n;i++){ parts.push({x:Math.random()*W,y:-10-Math.random()*H,r:4+Math.random()*8,vx:(Math.random()*4)-2,vy:1.5+Math.random()*3,ang:Math.random()*Math.PI*2,angVel:(Math.random()-.5)*0.15,col:`hsl(${Math.random()*360} 90% 65%)`}); } }
+(function loop(){ ctx.clearRect(0,0,W,H); for(let i=parts.length-1;i>=0;i--){ const p=parts[i]; p.x+=p.vx; p.y+=p.vy; p.vy+=0.02; p.ang+=p.angVel; ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.ang); ctx.fillStyle=p.col; ctx.fillRect(-p.r/2,-p.r/2,p.r,p.r*0.6); ctx.restore(); if(p.y>H+30||p.x<-40||p.x>W+40) parts.splice(i,1); } requestAnimationFrame(loop); })();
+document.getElementById('quietOn').addEventListener('click', ()=>{ quiet=true; toast('Quiet mode on'); });
+document.getElementById('quietOff').addEventListener('click', ()=>{ quiet=false; gentleConfetti(40); toast('Quiet mode off'); });
+
+function toast(t){ const d=document.createElement('div'); d.textContent=t; d.style.position='fixed'; d.style.left='50%'; d.style.bottom='18px'; d.style.transform='translateX(-50%)'; d.style.padding='8px 12px'; d.style.borderRadius='8px'; d.style.background='rgba(0,0,0,0.55)'; d.style.zIndex=9999; document.body.appendChild(d); setTimeout(()=>d.remove(),1300); }
+
+gentleConfetti(18);
+</script>
+</body>
+</html>
